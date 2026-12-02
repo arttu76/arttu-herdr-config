@@ -38,6 +38,11 @@ cd "$DIR" 2>/dev/null || { echo "${DIR/#$HOME/\~}"; exit 0; }
 
 PRETTY_PATH="${DIR/#$HOME/\~}"
 
+# This script only reads. Without this, each `git status` takes .git/index.lock to save a
+# refreshed index, every 2 s, and a `git add` or `git commit` that runs at that moment fails
+# with "Unable to create index.lock". A status killed by herdr's timeout can leave the lock.
+export GIT_OPTIONAL_LOCKS=0
+
 if ! git rev-parse --git-dir &>/dev/null; then
   echo "$PRETTY_PATH  not repo"
   exit 0
