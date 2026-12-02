@@ -11,6 +11,10 @@ enabled = false
 name = "vesper"
 auto_switch = false
 
+# Sidebar: the active workspace row and the focused agent row get a dark green background.
+[theme.custom]
+active_row_bg = "#1f3d2b"
+
 [ui]
 # Status line at the bottom, like tmux pane-border-status bottom.
 # Shows path + git info for the focused pane, refreshed every 2s
